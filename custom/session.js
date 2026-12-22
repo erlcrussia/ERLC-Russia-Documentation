@@ -134,13 +134,13 @@
     }
 
     try {
-      const res = await fetch(`${FRONTEND_URL}/api/dashboard/access/my-permissions`, {
+      const res = await fetch(`${FRONTEND_URL}/api/v3/dashboard/access/my-permissions`, {
         credentials: 'include',
         cache: 'no-store',
       });
       if (res.ok) {
         const data = await res.json();
-        const ALL_PAGES = ['subscriptions', 'redirects', 'users', 'orders', 'plans', 'funpay', 'access'];
+        const ALL_PAGES = ['subscriptions', 'budgets', 'budget-management', 'benefits', 'balance', 'plans', 'subscriber-roles', 'redirects', 'users', 'users-search', 'orders', 'notifications', 'news', 'blog', 'changelog', 'funpay', 'access', 'analytics', 'shift-analytics', 'ai-analytics-users', 'finance', 'cdn', 'tokens', 'webhooks', 'websockets', 'domains', 'teams', 'promocodes', 'ads', 'requests', 'advent'];
         const pages = Array.isArray(data.allowedPages) ? data.allowedPages.filter(p => ALL_PAGES.includes(p)) : [];
         if (data.isOwner) {
           isAdmin = true;
