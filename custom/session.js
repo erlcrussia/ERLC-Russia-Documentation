@@ -4,7 +4,6 @@
   if (window.__ERLC_DOCS_SESSION_RUNNING__) return;
   window.__ERLC_DOCS_SESSION_RUNNING__ = true;
 
-  const API_BASE_URL = 'https://api.erlcrussia.com';
   const FRONTEND_URL = 'https://erlcrussia.com';
 
   let currentUser = null;
@@ -164,7 +163,7 @@
 
   async function fetchSession() {
     try {
-      const res = await fetch(`${API_BASE_URL}/v2/auth/session`, {
+      const res = await fetch(`${FRONTEND_URL}/api/v3/auth/session`, {
         credentials: 'include',
         cache: 'no-store',
       });
@@ -193,7 +192,7 @@
   async function handleSignOut(e) {
     if (e) e.preventDefault();
     try {
-      await fetch(`${API_BASE_URL}/v2/auth/logout`, {
+      await fetch(`${FRONTEND_URL}/api/v3/auth/logout`, {
         method: 'POST',
         credentials: 'include',
       });
